@@ -65,7 +65,7 @@
 <div class="wrap">
   <header>
     <h1>Concept 5 — User Acceptance Testing (UAT)</h1>
-    <p>5 questions</p>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,20 +74,20 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does UAT stand for?",
+    "prompt": "Ce inseamna UAT?",
     "options": [
       "Unit Acceptance Test",
       "User Acceptance Testing",
@@ -98,48 +98,48 @@ const questions = [
     "explanation": "UAT = User Acceptance Testing."
   },
   {
-    "prompt": "Who typically performs UAT?",
+    "prompt": "Cine efectueaza de obicei UAT?",
     "options": [
-      "Only the QA team",
-      "End-users, clients, or business stakeholders",
-      "Only developers",
-      "Only the project manager, alone"
+      "Doar echipa QA",
+      "Utilizatorii finali, clientii sau partile interesate de business",
+      "Doar dezvoltatorii",
+      "Doar project manager-ul, singur"
     ],
     "correct": 1,
-    "explanation": "UAT is performed by the people the software is actually built for \u2014 end-users, clients, or business stakeholders \u2014 not the internal QA team."
+    "explanation": "UAT este efectuat de persoanele pentru care software-ul este construit de fapt — utilizatori finali, clienti sau parti interesate de business — nu echipa interna de QA."
   },
   {
-    "prompt": "When does UAT typically happen in the release process?",
+    "prompt": "Cand se intampla de obicei UAT in procesul de lansare?",
     "options": [
-      "Before any other testing",
-      "Near the end, just before release, after QA has already tested it",
-      "It replaces all other testing",
-      "Only after the product has already launched"
+      "Inainte de orice alta testare",
+      "Aproape de sfarsit, chiar inainte de lansare, dupa ce QA a testat deja",
+      "Inlocuieste toata cealalta testare",
+      "Doar dupa ce produsul a fost deja lansat"
     ],
     "correct": 1,
-    "explanation": "UAT is usually one of the last steps \u2014 it happens after internal QA testing, to confirm the product meets real business/user needs before release."
+    "explanation": "UAT este de obicei unul din ultimii pasi — se intampla dupa testarea interna QA, pentru a confirma ca produsul satisface nevoile reale de business/utilizator inainte de lansare."
   },
   {
-    "prompt": "What is UAT mainly trying to confirm?",
+    "prompt": "Ce incearca UAT sa confirme in principal?",
     "options": [
-      "That the code has no syntax errors",
-      "That the software meets real-world business needs and is acceptable to the people who'll use it",
-      "That the database schema is optimized",
-      "That the automated test suite passes"
+      "Ca codul nu are erori de sintaxa",
+      "Ca software-ul satisface nevoile reale de business si este acceptabil pentru persoanele care il vor folosi",
+      "Ca schema bazei de date este optimizata",
+      "Ca suita de teste automatizate trece"
     ],
     "correct": 1,
-    "explanation": "UAT confirms the software is fit for real-world use from the user/business perspective \u2014 not just technically correct."
+    "explanation": "UAT confirma ca software-ul este potrivit pentru folosirea in lumea reala din perspectiva utilizatorului/business-ului — nu doar corect tehnic."
   },
   {
-    "prompt": "If UAT uncovers a problem, what usually happens?",
+    "prompt": "Daca UAT descopera o problema, ce se intampla de obicei?",
     "options": [
-      "The software ships anyway, no matter what",
-      "It's typically treated as a bug/issue and may delay release or require a fix",
-      "UAT findings are always ignored",
-      "QA is blamed and nothing else happens"
+      "Software-ul se lanseaza oricum, indiferent de ce",
+      "Este de obicei tratata ca un bug/problema si poate intarzia lansarea sau necesita un fix",
+      "Descoperirile UAT sunt mereu ignorate",
+      "QA este vinovat si nu se mai intampla nimic altceva"
     ],
     "correct": 1,
-    "explanation": "Issues found during UAT are usually logged and addressed like any other defect \u2014 they can delay release until resolved, depending on severity."
+    "explanation": "Problemele gasite in timpul UAT sunt de obicei logate si rezolvate ca orice alt defect — pot intarzia lansarea pana sunt rezolvate, in functie de severitate."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

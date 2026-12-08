@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Final Saptamana 1</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
+    --border: #e2e4e9; --accent: #4f46e5; --accent-text: #ffffff;
+    --correct: #16a34a; --correct-bg: #dcfce7; --incorrect: #dc2626; --incorrect-bg: #fee2e2;
+    --option-bg: #fafafa; --option-hover: #f0f0ff; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15161a; --card: #1f2024; --text: #f0f0f2; --muted: #9ca0aa;
+      --border: #30323a; --accent: #818cf8; --accent-text: #1a1a1a;
+      --correct: #4ade80; --correct-bg: #14321f; --incorrect: #f87171; --incorrect-bg: #3a1a1a;
+      --option-bg: #2a2b30; --option-hover: #33344a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15161a; --card: #1f2024; --text: #f0f0f2; --muted: #9ca0aa;
+    --border: #30323a; --accent: #818cf8; --accent-text: #1a1a1a;
+    --correct: #4ade80; --correct-bg: #14321f; --incorrect: #f87171; --incorrect-bg: #3a1a1a;
+    --option-bg: #2a2b30; --option-hover: #33344a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  header p { color: var(--muted); margin: 0; font-size: 0.9rem; }
+  #progress-bar-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 20px 0; }
+  #progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+  .q-counter { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .q-prompt { font-size: 1.1rem; font-weight: 600; margin-bottom: 18px; line-height: 1.4; }
+  .option { display: block; width: 100%; text-align: left; background: var(--option-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 16px; margin-bottom: 10px; font-size: 0.98rem; color: var(--text); cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease; }
+  .option:hover:not(:disabled) { background: var(--option-hover); border-color: var(--accent); }
+  .option:disabled { cursor: default; }
+  .option.correct { background: var(--correct-bg); border-color: var(--correct); color: var(--text); }
+  .option.incorrect { background: var(--incorrect-bg); border-color: var(--incorrect); color: var(--text); }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; line-height: 1.5; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: var(--correct-bg); color: var(--text); }
+  .feedback.incorrect-fb { background: var(--incorrect-bg); color: var(--text); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .nav-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+  button.next-btn, button.restart-btn { background: var(--accent); color: var(--accent-text); border: none;
+    border-radius: 999px; padding: 10px 22px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: none; }
+  button.next-btn.show, button.restart-btn.show { display: inline-block; }
+  #result-card { text-align: center; display: none; }
+  #result-card.show { display: block; }
+  #result-card .score { font-size: 2.4rem; font-weight: 700; color: var(--accent); margin: 10px 0; }
+  #result-card p { color: var(--muted); margin: 0 0 20px; }
+  #quiz-body.hide { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Saptamana 1 — Quiz Final</h1>
+    <p>16 intrebari care acopera toate cele 8 concepte din checklist-ul Saptamanii 1</p>
+  </header>
+  <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
+  <div id="quiz-body">
+    <div class="card">
+      <div class="q-counter" id="q-counter">Question 1 of 5</div>
+      <div class="q-prompt" id="q-prompt"></div>
+      <div id="options-container"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
+    </div>
+  </div>
+  <div class="card" id="result-card">
+    <div class="q-counter">Quiz Complet</div>
+    <div class="score" id="score-text"></div>
+    <p id="score-sub"></p>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
+  </div>
+</div>
+<script>
+const questions = [
+  {
+    "prompt": "Care este cea mai corecta definitie a unui bug software?",
+    "options": [
+      "Orice feature pe care utilizatorul nu il place",
+      "O deviere intre comportamentul actual al software-ului si comportamentul asteptat/specificat",
+      "Un crash care se intampla doar pe dispozitive vechi",
+      "O functionalitate lipsa care inca nu a fost construita"
+    ],
+    "correct": 1,
+    "explanation": "Un bug este o deviere de la comportamentul asteptat sau specificat — nu doar ceva neplacut sau o functionalitate lipsa."
+  },
+  {
+    "prompt": "Care dintre acestea este un bug, nu o functionalitate lipsa?",
+    "options": [
+      "Aplicatia nu are dark mode",
+      "Butonul de login nu raspunde dupa introducerea unor credentiale valide",
+      "Aplicatia nu suporta o limba pe care ti-ai dori-o",
+      "Nu exista o bara de cautare pe homepage"
+    ],
+    "correct": 1,
+    "explanation": "Un bug inseamna ca o functionalitate existenta nu functioneaza conform specificatiei — celelalte optiuni sunt cereri de feature-uri."
+  },
+  {
+    "prompt": "Severity masoara:",
+    "options": [
+      "Cat de urgent trebuie reparat bug-ul",
+      "Impactul tehnic al bug-ului asupra sistemului",
+      "Cati testeri l-au raportat",
+      "Costul de a repara bug-ul"
+    ],
+    "correct": 1,
+    "explanation": "Severity este despre impactul tehnic — cat de rau afecteaza bug-ul functionalitatea, datele sau stabilitatea."
+  },
+  {
+    "prompt": "Poate un bug sa fie severitate mare dar prioritate mica?",
+    "options": [
+      "Nu, severity si priority se potrivesc mereu",
+      "Da — de ex., un crash intr-un feature rar folosit, care urmeaza sa fie eliminat",
+      "Nu, bug-urile cu severitate mare sunt mereu reparate primele",
+      "Doar QA Lead-ii pot decide asta"
+    ],
+    "correct": 1,
+    "explanation": "Severity si priority sunt independente — un bug sever tehnic poate fi totusi prioritate mica, in functie de context."
+  },
+  {
+    "prompt": "Care este de obicei prima etapa a ciclului de viata al unui bug?",
+    "options": [
+      "Fixed",
+      "New",
+      "Verified",
+      "Closed"
+    ],
+    "correct": 1,
+    "explanation": "Un bug incepe ca 'New' cand este raportat prima data, inainte ca cineva sa il fi revizuit sau sa fi actionat asupra lui."
+  },
+  {
+    "prompt": "Pune in ordine: Fixed, New, Closed, In Progress, Verified, Triaged",
+    "options": [
+      "New, Triaged, In Progress, Fixed, Verified, Closed",
+      "New, Fixed, Triaged, In Progress, Verified, Closed",
+      "Triaged, New, In Progress, Verified, Fixed, Closed",
+      "New, In Progress, Triaged, Fixed, Closed, Verified"
+    ],
+    "correct": 0,
+    "explanation": "Ordinea standard este: New → Triaged → In Progress → Fixed → Verified → Closed."
+  },
+  {
+    "prompt": "Testarea de regression este folosita in primul rand pentru:",
+    "options": [
+      "A descoperi bug-uri complet noi, necunoscute anterior",
+      "A confirma ca functionalitatea existenta inca functioneaza dupa o schimbare de cod",
+      "A testa performanta sub incarcare mare",
+      "A testa doar feature-uri complet noi"
+    ],
+    "correct": 1,
+    "explanation": "Testarea de regression re-verifica functionalitatile existente, care functionau anterior, pentru a prinde orice s-a stricat din cauza unei schimbari recente."
+  },
+  {
+    "prompt": "Exploratory testing este caracterizat prin:",
+    "options": [
+      "Urmarea unui script strict, pre-scris, pas cu pas",
+      "Testare nescriptata, condusa de experienta si curiozitatea testerului",
+      "Testare efectuata doar de unelte de automatizare",
+      "Testarea doar a documentatiei, nu a software-ului in sine"
+    ],
+    "correct": 1,
+    "explanation": "Exploratory testing nu are un script fix — testerul exploreaza activ aplicatia, folosind judecata pentru a gasi probleme neasteptate."
+  },
+  {
+    "prompt": "Ce inseamna UAT?",
+    "options": [
+      "Unit Acceptance Test",
+      "User Acceptance Testing",
+      "Universal Automated Test",
+      "User Automation Tracker"
+    ],
+    "correct": 1,
+    "explanation": "UAT = User Acceptance Testing."
+  },
+  {
+    "prompt": "Cine efectueaza de obicei UAT?",
+    "options": [
+      "Doar echipa QA",
+      "Utilizatorii finali, clientii sau partile interesate de business",
+      "Doar dezvoltatorii",
+      "Doar project manager-ul, singur"
+    ],
+    "correct": 1,
+    "explanation": "UAT este efectuat de persoanele pentru care software-ul este construit — utilizatori finali, clienti sau parti interesate de business."
+  },
+  {
+    "prompt": "Intr-un SDLC tipic, QA este implicat:",
+    "options": [
+      "Doar la final, dupa ce produsul este deja lansat",
+      "Pe tot parcursul ciclului — de la revizuirea cerintelor pana la monitorizarea post-lansare",
+      "Doar in timpul fazei de programare",
+      "QA nu face parte din SDLC"
+    ],
+    "correct": 1,
+    "explanation": "QA modern este ideal implicat pe tot parcursul SDLC-ului, nu doar la final."
+  },
+  {
+    "prompt": "Care este un risc cheie al testarii doar la finalul SDLC-ului?",
+    "options": [
+      "Nu exista niciun risc — aceasta este abordarea ideala",
+      "Bug-urile sunt gasite tarziu, cand sunt mai scumpe si consumatoare de timp de reparat",
+      "Face ca lansarile sa se intample prea rapid",
+      "Elimina nevoia de bug tracking"
+    ],
+    "correct": 1,
+    "explanation": "Cu cat un bug este gasit mai tarziu, cu atat este de obicei mai scump si disruptiv de reparat."
+  },
+  {
+    "prompt": "Pentru ce sunt folosite Acceptance Criteria?",
+    "options": [
+      "Decizia caror bug-uri sa fie reparate primele",
+      "Definirea conditiilor specifice, testabile care trebuie sa fie adevarate pentru ca un user story sa fie considerat complet",
+      "Planificarea urmatorului sprint",
+      "Setarea calendarului de vacanta al echipei"
+    ],
+    "correct": 1,
+    "explanation": "Acceptance criteria definesc exact cum arata 'gata' pentru un user story."
+  },
+  {
+    "prompt": "Ce este un Sprint?",
+    "options": [
+      "O faza finala unica de testare inainte de lansare",
+      "O perioada fixa, scurta de timp (adesea 1-4 saptamani) in care echipa completeaza un set definit de munca",
+      "Un tip de severitate de bug",
+      "O unealta folosita doar pentru bug tracking"
+    ],
+    "correct": 1,
+    "explanation": "Un Sprint este o perioada time-boxed, de obicei 1-4 saptamani, in timpul careia o echipa Scrum completeaza munca definita."
+  },
+  {
+    "prompt": "Testarea manuala este cea mai potrivita pentru:",
+    "options": [
+      "Teste de regression foarte repetitive rulate la fiecare build",
+      "Exploratory testing, verificari de usability si feature-uri care se schimba frecvent",
+      "Testare de incarcare la scara mare cu mii de utilizatori virtuali",
+      "Testarea manuala nu are puncte forte speciale"
+    ],
+    "correct": 1,
+    "explanation": "Testarea manuala exceleaza acolo unde judecata umana conteaza — exploratory testing, usability si feature-uri care se schimba frecvent."
+  },
+  {
+    "prompt": "Pot fi folosite testarea manuala si cea automatizata impreuna in acelasi proiect?",
+    "options": [
+      "Nu, echipele trebuie sa aleaga doar o singura abordare",
+      "Da — majoritatea strategiilor QA din lumea reala combina ambele, in functie de ce are nevoie fiecare test",
+      "Nu, sunt reciproc exclusive prin definitie",
+      "Doar automatizarea este folosita in QA modern, manualul este invechit"
+    ],
+    "correct": 1,
+    "explanation": "Majoritatea strategiilor QA combina ambele abordari, in functie de situatie."
+  }
+];
+let current = 0, score = 0, answered = false;
+const qCounter = document.getElementById('q-counter');
+const qPrompt = document.getElementById('q-prompt');
+const optionsContainer = document.getElementById('options-container');
+const feedback = document.getElementById('feedback');
+const nextBtn = document.getElementById('next-btn');
+const restartBtn = document.getElementById('restart-btn');
+const quizBody = document.getElementById('quiz-body');
+const resultCard = document.getElementById('result-card');
+const scoreText = document.getElementById('score-text');
+const scoreSub = document.getElementById('score-sub');
+const progressFill = document.getElementById('progress-bar-fill');
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
+  qPrompt.textContent = q.prompt;
+  optionsContainer.innerHTML = '';
+  feedback.className = 'feedback';
+  feedback.textContent = '';
+  nextBtn.classList.remove('show');
+  progressFill.style.width = `${(current / questions.length) * 100}%`;
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectAnswer(idx));
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const buttons = optionsContainer.querySelectorAll('.option');
+  buttons.forEach((b) => (b.disabled = true));
+  if (idx === q.correct) {
+    score++;
+    buttons[idx].classList.add('correct');
+    feedback.className = 'feedback correct-fb show';
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
+  } else {
+    buttons[idx].classList.add('incorrect');
+    buttons[q.correct].classList.add('correct');
+    feedback.className = 'feedback incorrect-fb show';
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
+  }
+  nextBtn.classList.add('show');
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
+}
+
+nextBtn.addEventListener('click', () => {
+  current++;
+  if (current < questions.length) { renderQuestion(); } else { showResults(); }
+});
+
+function showResults() {
+  progressFill.style.width = '100%';
+  quizBody.classList.add('hide');
+  resultCard.classList.add('show');
+  scoreText.textContent = `${score} / ${questions.length}`;
+  let msg;
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
+  scoreSub.textContent = msg;
+}
+
+restartBtn.addEventListener('click', () => {
+  current = 0; score = 0;
+  quizBody.classList.remove('hide');
+  resultCard.classList.remove('show');
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
+</body>
+</html>

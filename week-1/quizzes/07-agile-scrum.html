@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: Agile/Scrum Basics</title>
+<title>Quiz: Bazele Agile/Scrum</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Concept 7 — Agile/Scrum Basics</h1>
-    <p>5 questions: sprints, user stories, acceptance criteria</p>
+    <h1>Concept 7 — Bazele Agile/Scrum</h1>
+    <p>5 intrebari: sprinturi, user stories, acceptance criteria</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,72 +74,72 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What is a Sprint?",
+    "prompt": "Ce este un Sprint?",
     "options": [
-      "A one-time final testing phase before release",
-      "A fixed, short time period (often 1-4 weeks) in which a team completes a set amount of work",
-      "A type of bug severity",
-      "A tool used only for bug tracking"
+      "O faza finala unica de testare inainte de lansare",
+      "O perioada fixa, scurta de timp (adesea 1-4 saptamani) in care echipa completeaza un set definit de munca",
+      "Un tip de severitate de bug",
+      "O unealta folosita doar pentru bug tracking"
     ],
     "correct": 1,
-    "explanation": "A Sprint is a time-boxed period, usually 1-4 weeks, during which a Scrum team completes a defined set of work."
+    "explanation": "Un Sprint este o perioada time-boxed, de obicei 1-4 saptamani, in timpul careia o echipa Scrum completeaza o munca definita."
   },
   {
-    "prompt": "A User Story is best described as:",
+    "prompt": "Un User Story este cel mai bine descris ca:",
     "options": [
-      "A technical specification written only for developers",
-      "A short description of a feature from the end-user's perspective and why they need it",
-      "A formal legal document",
-      "A bug report template"
+      "O specificatie tehnica scrisa doar pentru dezvoltatori",
+      "O descriere scurta a unui feature din perspectiva utilizatorului final si de ce are nevoie de el",
+      "Un document legal formal",
+      "Un template de bug report"
     ],
     "correct": 1,
-    "explanation": "A user story captures a feature from the user's point of view, e.g., 'As a user, I want to reset my password so I can regain access.'"
+    "explanation": "Un user story surprinde un feature din punctul de vedere al utilizatorului, de ex., 'Ca utilizator, vreau sa resetez parola ca sa pot recastiga accesul.'"
   },
   {
-    "prompt": "What are Acceptance Criteria used for?",
+    "prompt": "Pentru ce sunt folosite Acceptance Criteria?",
     "options": [
-      "Deciding which bugs to fix first",
-      "Defining the specific, testable conditions that must be true for a user story to be considered complete",
-      "Scheduling the next sprint",
-      "Setting the team's vacation calendar"
+      "Decizia caror bug-uri sa fie reparate primele",
+      "Definirea conditiilor specifice, testabile care trebuie sa fie adevarate pentru ca un user story sa fie considerat complet",
+      "Planificarea urmatorului sprint",
+      "Setarea calendarului de vacanta al echipei"
     ],
     "correct": 1,
-    "explanation": "Acceptance criteria define exactly what 'done' looks like for a user story, giving QA a clear basis for writing test cases."
+    "explanation": "Acceptance criteria definesc exact cum arata 'gata' pentru un user story, oferind QA o baza clara pentru a scrie test case-uri."
   },
   {
-    "prompt": "In Scrum, who usually writes the initial user stories?",
+    "prompt": "In Scrum, cine scrie de obicei user story-urile initiale?",
     "options": [
-      "Only the QA team",
-      "Typically the Product Owner, often with input from the team",
-      "Only external auditors",
-      "They are generated automatically by tools"
+      "Doar echipa QA",
+      "De obicei Product Owner-ul, adesea cu input de la echipa",
+      "Doar auditorii externi",
+      "Sunt generate automat de unelte"
     ],
     "correct": 1,
-    "explanation": "The Product Owner typically owns and writes user stories, often refining them with input from developers and QA."
+    "explanation": "Product Owner-ul detine de obicei si scrie user story-urile, adesea rafinandu-le cu input de la dezvoltatori si QA."
   },
   {
-    "prompt": "Why do QA testers care about acceptance criteria?",
+    "prompt": "De ce le pasa testerilor QA de acceptance criteria?",
     "options": [
-      "They don't \u2014 acceptance criteria are irrelevant to QA",
-      "They give QA clear, specific conditions to test against for that story",
-      "Acceptance criteria replace the need for test cases entirely",
-      "They are only used by developers to write code"
+      "Nu le pasa — acceptance criteria sunt irelevante pentru QA",
+      "Le ofera QA conditii clare, specifice fata de care sa testeze acea poveste",
+      "Acceptance criteria inlocuiesc complet nevoia de test case-uri",
+      "Sunt folosite doar de dezvoltatori pentru a scrie cod"
     ],
     "correct": 1,
-    "explanation": "Acceptance criteria give QA a precise definition of expected behavior, which test cases are then built directly around."
+    "explanation": "Acceptance criteria ofera QA o definitie precisa a comportamentului asteptat, in jurul careia sunt apoi construite direct test case-urile."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

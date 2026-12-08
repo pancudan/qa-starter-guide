@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: SDLC & QA's Role</title>
+<title>Quiz: SDLC si Rolul QA</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Concept 6 — SDLC & Where QA Fits</h1>
-    <p>5 questions</p>
+    <h1>Concept 6 — SDLC si Unde se Incadreaza QA</h1>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,20 +74,20 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does SDLC stand for?",
+    "prompt": "Ce inseamna SDLC?",
     "options": [
       "Software Design Lifecycle Control",
       "Software Development Life Cycle",
@@ -95,51 +95,51 @@ const questions = [
       "Software Delivery Launch Cycle"
     ],
     "correct": 1,
-    "explanation": "SDLC = Software Development Life Cycle, the overall process of planning, building, testing, and releasing software."
+    "explanation": "SDLC = Software Development Life Cycle, procesul general de planificare, construire, testare si lansare a software-ului."
   },
   {
-    "prompt": "In a typical SDLC, QA is involved:",
+    "prompt": "Intr-un SDLC tipic, QA este implicat:",
     "options": [
-      "Only at the very end, after the product is already released",
-      "Throughout the cycle \u2014 from requirements review to post-release monitoring",
-      "Only during the coding phase",
-      "QA is not part of the SDLC"
+      "Doar la final, dupa ce produsul este deja lansat",
+      "Pe tot parcursul ciclului — de la revizuirea cerintelor pana la monitorizarea post-lansare",
+      "Doar in timpul fazei de programare",
+      "QA nu face parte din SDLC"
     ],
     "correct": 1,
-    "explanation": "Modern QA is ideally involved throughout the SDLC \u2014 reviewing requirements early, testing during development, and verifying after release \u2014 not just at the end."
+    "explanation": "QA modern este ideal implicat pe tot parcursul SDLC-ului — revizuind cerinte devreme, testand in timpul dezvoltarii si verificand dupa lansare — nu doar la final."
   },
   {
-    "prompt": "Why is it valuable for QA to review requirements early, before development starts?",
+    "prompt": "De ce este valoros ca QA sa revizuiasca cerintele devreme, inainte sa inceapa dezvoltarea?",
     "options": [
-      "It isn't valuable \u2014 QA should only test the final product",
-      "Catching unclear or incomplete requirements early prevents costly bugs and rework later",
-      "QA has no useful input at the requirements stage",
-      "It's only done in waterfall, never in Agile"
+      "Nu este valoros — QA ar trebui sa testeze doar produsul final",
+      "Prinderea cerintelor neclare sau incomplete devreme previne bug-uri costisitoare si refacerea muncii mai tarziu",
+      "QA nu are niciun aport util in etapa cerintelor",
+      "Se face doar in waterfall, niciodata in Agile"
     ],
     "correct": 1,
-    "explanation": "Catching ambiguous or incomplete requirements early is far cheaper than finding related bugs after the feature is built."
+    "explanation": "Prinderea cerintelor ambigue sau incomplete devreme este mult mai ieftina decat gasirea bug-urilor aferente dupa ce feature-ul este deja construit."
   },
   {
-    "prompt": "Which SDLC approach is typically more iterative, with QA involved in short repeating cycles?",
+    "prompt": "Care abordare SDLC este de obicei mai iterativa, cu QA implicat in cicluri scurte repetate?",
     "options": [
       "Agile",
       "Waterfall",
-      "Neither involves QA",
-      "Both are identical in structure"
+      "Niciuna nu implica QA",
+      "Ambele sunt identice ca structura"
     ],
     "correct": 0,
-    "explanation": "Agile breaks work into short iterative cycles (sprints), with QA continuously involved throughout \u2014 unlike traditional Waterfall, where testing is often one late phase."
+    "explanation": "Agile imparte munca in cicluri scurte iterative (sprinturi), cu QA implicat continuu pe tot parcursul — spre deosebire de Waterfall-ul traditional, unde testarea este adesea o singura faza tarzie."
   },
   {
-    "prompt": "What's a key risk of only testing at the very end of the SDLC?",
+    "prompt": "Care este un risc cheie al testarii doar la finalul SDLC-ului?",
     "options": [
-      "There is no risk \u2014 this is the ideal approach",
-      "Bugs are found late, when they're more expensive and time-consuming to fix",
-      "It makes releases happen too quickly",
-      "It eliminates the need for bug tracking"
+      "Nu exista niciun risc — aceasta este abordarea ideala",
+      "Bug-urile sunt gasite tarziu, cand sunt mai scumpe si consumatoare de timp de reparat",
+      "Face ca lansarile sa se intample prea rapid",
+      "Elimina nevoia de bug tracking"
     ],
     "correct": 1,
-    "explanation": "The later a bug is found in the SDLC, the more expensive and disruptive it typically is to fix \u2014 which is why early QA involvement matters."
+    "explanation": "Cu cat un bug este gasit mai tarziu in SDLC, cu atat este de obicei mai scump si disruptiv de reparat — de aceea implicarea timpurie a QA conteaza."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

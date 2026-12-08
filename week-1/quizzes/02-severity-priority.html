@@ -65,7 +65,7 @@
 <div class="wrap">
   <header>
     <h1>Concept 2 — Severity vs. Priority</h1>
-    <p>5 questions</p>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,72 +74,72 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "Severity measures:",
+    "prompt": "Severity masoara:",
     "options": [
-      "How urgently the bug needs to be fixed",
-      "The technical impact of the bug on the system",
-      "How many testers reported it",
-      "The cost to fix the bug"
+      "Cat de urgent trebuie reparat bug-ul",
+      "Impactul tehnic al bug-ului asupra sistemului",
+      "Cati testeri l-au raportat",
+      "Costul de a repara bug-ul"
     ],
     "correct": 1,
-    "explanation": "Severity is about technical impact \u2014 how badly the bug affects functionality, data, or stability."
+    "explanation": "Severity este despre impactul tehnic — cat de rau afecteaza bug-ul functionalitatea, datele sau stabilitatea."
   },
   {
-    "prompt": "Priority measures:",
+    "prompt": "Priority masoara:",
     "options": [
-      "The technical impact of the bug",
-      "How urgent it is to fix the bug, from a business/scheduling perspective",
-      "How easy the bug is to reproduce",
-      "The number of users affected, always"
+      "Impactul tehnic al bug-ului",
+      "Cat de urgent trebuie reparat bug-ul, dintr-o perspectiva de business/planificare",
+      "Cat de usor este de reprodus bug-ul",
+      "Numarul de utilizatori afectati, mereu"
     ],
     "correct": 1,
-    "explanation": "Priority reflects urgency \u2014 how soon the fix needs to happen relative to other work and deadlines."
+    "explanation": "Priority reflecta urgenta — cat de curand trebuie sa se intample reparatia in raport cu alta munca si termene limita."
   },
   {
-    "prompt": "Can a bug be high severity but low priority?",
+    "prompt": "Poate un bug sa fie severitate mare dar prioritate mica?",
     "options": [
-      "No, severity and priority always match",
-      "Yes \u2014 e.g., a crash in a rarely-used, soon-to-be-removed feature",
-      "No, high severity bugs are always fixed first",
-      "Only QA Leads can decide this"
+      "Nu, severity si priority se potrivesc mereu",
+      "Da — de ex., un crash intr-un feature rar folosit, care urmeaza sa fie eliminat",
+      "Nu, bug-urile cu severitate mare sunt mereu reparate primele",
+      "Doar QA Lead-ii pot decide asta"
     ],
     "correct": 1,
-    "explanation": "Yes. A bug can be technically severe but low priority if, for example, it affects a feature being deprecated or rarely used."
+    "explanation": "Da. Un bug poate fi sever din punct de vedere tehnic, dar prioritate mica daca, de exemplu, afecteaza un feature care va fi eliminat sau rar folosit."
   },
   {
-    "prompt": "Who typically sets Priority?",
+    "prompt": "Cine stabileste de obicei Priority?",
     "options": [
-      "Only QA testers",
-      "Often product owners/managers, sometimes in collaboration with QA and dev leads",
-      "Only the end-user",
-      "It's set automatically by the bug tracking tool"
+      "Doar testerii QA",
+      "Adesea product owneri/manageri, uneori in colaborare cu QA si liderii de dezvoltare",
+      "Doar utilizatorul final",
+      "Este setata automat de unealta de bug tracking"
     ],
     "correct": 1,
-    "explanation": "Priority is often a business decision made by product owners or leads, since it involves scheduling and resource tradeoffs."
+    "explanation": "Priority este adesea o decizie de business luata de product owneri sau lideri, din moment ce implica compromisuri legate de planificare si resurse."
   },
   {
-    "prompt": "A typo on the homepage right before a major product launch would likely be:",
+    "prompt": "O greseala de scriere pe homepage chiar inainte de o lansare majora de produs ar fi probabil:",
     "options": [
-      "Low severity, low priority",
-      "High severity, low priority",
-      "Low severity, high priority",
-      "This scenario is impossible"
+      "Severitate mica, prioritate mica",
+      "Severitate mare, prioritate mica",
+      "Severitate mica, prioritate mare",
+      "Acest scenariu este imposibil"
     ],
     "correct": 2,
-    "explanation": "A typo has minimal technical impact (low severity) but could be embarrassing right before launch, making it high priority to fix quickly."
+    "explanation": "O greseala de scriere are impact tehnic minim (severitate mica) dar ar putea fi jenanta chiar inainte de lansare, facand-o prioritate mare de reparat rapid."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 
