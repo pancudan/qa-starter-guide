@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz: SQL INSERT, UPDATE, DELETE</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
+    --border: #e2e4e9; --accent: #4f46e5; --accent-text: #ffffff;
+    --correct: #16a34a; --correct-bg: #dcfce7; --incorrect: #dc2626; --incorrect-bg: #fee2e2;
+    --option-bg: #fafafa; --option-hover: #f0f0ff; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15161a; --card: #1f2024; --text: #f0f0f2; --muted: #9ca0aa;
+      --border: #30323a; --accent: #818cf8; --accent-text: #1a1a1a;
+      --correct: #4ade80; --correct-bg: #14321f; --incorrect: #f87171; --incorrect-bg: #3a1a1a;
+      --option-bg: #2a2b30; --option-hover: #33344a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15161a; --card: #1f2024; --text: #f0f0f2; --muted: #9ca0aa;
+    --border: #30323a; --accent: #818cf8; --accent-text: #1a1a1a;
+    --correct: #4ade80; --correct-bg: #14321f; --incorrect: #f87171; --incorrect-bg: #3a1a1a;
+    --option-bg: #2a2b30; --option-hover: #33344a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  header p { color: var(--muted); margin: 0; font-size: 0.9rem; }
+  #progress-bar-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 20px 0; }
+  #progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+  .q-counter { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .q-prompt { font-size: 1.1rem; font-weight: 600; margin-bottom: 18px; line-height: 1.4; }
+  .option { display: block; width: 100%; text-align: left; background: var(--option-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 16px; margin-bottom: 10px; font-size: 0.98rem; color: var(--text); cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease; }
+  .option:hover:not(:disabled) { background: var(--option-hover); border-color: var(--accent); }
+  .option:disabled { cursor: default; }
+  .option.correct { background: var(--correct-bg); border-color: var(--correct); color: var(--text); }
+  .option.incorrect { background: var(--incorrect-bg); border-color: var(--incorrect); color: var(--text); }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; line-height: 1.5; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: var(--correct-bg); color: var(--text); }
+  .feedback.incorrect-fb { background: var(--incorrect-bg); color: var(--text); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .nav-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+  button.next-btn, button.restart-btn { background: var(--accent); color: var(--accent-text); border: none;
+    border-radius: 999px; padding: 10px 22px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: none; }
+  button.next-btn.show, button.restart-btn.show { display: inline-block; }
+  #result-card { text-align: center; display: none; }
+  #result-card.show { display: block; }
+  #result-card .score { font-size: 2.4rem; font-weight: 700; color: var(--accent); margin: 10px 0; }
+  #result-card p { color: var(--muted); margin: 0 0 20px; }
+  #quiz-body.hide { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>SQL — INSERT, UPDATE, DELETE</h1>
+    <p>5 questions</p>
+  </header>
+  <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
+  <div id="quiz-body">
+    <div class="card">
+      <div class="q-counter" id="q-counter">Question 1 of 5</div>
+      <div class="q-prompt" id="q-prompt"></div>
+      <div id="options-container"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+    </div>
+  </div>
+  <div class="card" id="result-card">
+    <div class="q-counter">Quiz Complete</div>
+    <div class="score" id="score-text"></div>
+    <p id="score-sub"></p>
+    <button class="restart-btn show" id="restart-btn">Try Again</button>
+  </div>
+</div>
+<script>
+const questions = [
+  {
+    "prompt": "What does INSERT do?",
+    "options": [
+      "Removes a row from a table",
+      "Adds a new row of data into a table",
+      "Changes an existing row's values",
+      "Creates a new table"
+    ],
+    "correct": 1,
+    "explanation": "INSERT adds a new row of data to a specified table."
+  },
+  {
+    "prompt": "What does UPDATE do?",
+    "options": [
+      "Adds a new table",
+      "Modifies existing row(s) in a table",
+      "Deletes a table entirely",
+      "Only reads data, never changes it"
+    ],
+    "correct": 1,
+    "explanation": "UPDATE changes the values of existing rows that match a given condition."
+  },
+  {
+    "prompt": "What's the danger of running an UPDATE or DELETE without a WHERE clause?",
+    "options": [
+      "There is no danger, it's perfectly safe",
+      "It will update or delete every single row in the table",
+      "The query simply won't run",
+      "Nothing happens without WHERE"
+    ],
+    "correct": 1,
+    "explanation": "Without WHERE, UPDATE/DELETE applies to all rows in the table \u2014 a common and costly mistake."
+  },
+  {
+    "prompt": "Which statement deletes all rows where status is 'archived'?",
+    "options": [
+      "DELETE FROM tickets WHERE status = 'archived';",
+      "REMOVE tickets status='archived';",
+      "DELETE status='archived';",
+      "DROP TABLE tickets WHERE status='archived';"
+    ],
+    "correct": 0,
+    "explanation": "This is the correct DELETE syntax with a WHERE clause scoping it to only matching rows."
+  },
+  {
+    "prompt": "As a QA tester, why would you be cautious running INSERT/UPDATE/DELETE directly on a database during testing?",
+    "options": [
+      "There's no reason to be cautious",
+      "These commands directly change real data, so mistakes (especially without WHERE) can corrupt or destroy test or even production data",
+      "These commands only work in read-only mode",
+      "QA is never allowed to use SQL at all"
+    ],
+    "correct": 1,
+    "explanation": "These commands modify actual data \u2014 a mistake (like a missing WHERE clause) can cause serious, hard-to-reverse damage."
+  }
+];
+let current = 0, score = 0, answered = false;
+const qCounter = document.getElementById('q-counter');
+const qPrompt = document.getElementById('q-prompt');
+const optionsContainer = document.getElementById('options-container');
+const feedback = document.getElementById('feedback');
+const nextBtn = document.getElementById('next-btn');
+const restartBtn = document.getElementById('restart-btn');
+const quizBody = document.getElementById('quiz-body');
+const resultCard = document.getElementById('result-card');
+const scoreText = document.getElementById('score-text');
+const scoreSub = document.getElementById('score-sub');
+const progressFill = document.getElementById('progress-bar-fill');
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qPrompt.textContent = q.prompt;
+  optionsContainer.innerHTML = '';
+  feedback.className = 'feedback';
+  feedback.textContent = '';
+  nextBtn.classList.remove('show');
+  progressFill.style.width = `${(current / questions.length) * 100}%`;
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectAnswer(idx));
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const buttons = optionsContainer.querySelectorAll('.option');
+  buttons.forEach((b) => (b.disabled = true));
+  if (idx === q.correct) {
+    score++;
+    buttons[idx].classList.add('correct');
+    feedback.className = 'feedback correct-fb show';
+    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+  } else {
+    buttons[idx].classList.add('incorrect');
+    buttons[q.correct].classList.add('correct');
+    feedback.className = 'feedback incorrect-fb show';
+    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+  }
+  nextBtn.classList.add('show');
+  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+}
+
+nextBtn.addEventListener('click', () => {
+  current++;
+  if (current < questions.length) { renderQuestion(); } else { showResults(); }
+});
+
+function showResults() {
+  progressFill.style.width = '100%';
+  quizBody.classList.add('hide');
+  resultCard.classList.add('show');
+  scoreText.textContent = `${score} / ${questions.length}`;
+  let msg;
+  if (score === questions.length) { msg = "Perfect score!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
+  else { msg = "Worth revisiting this concept before moving on."; }
+  scoreSub.textContent = msg;
+}
+
+restartBtn.addEventListener('click', () => {
+  current = 0; score = 0;
+  quizBody.classList.remove('hide');
+  resultCard.classList.remove('show');
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
