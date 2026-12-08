@@ -149,7 +149,3 @@ A conflict happens when two branches change the same lines differently. Git paus
 **Practical example:** A test that passed last week now fails. You run `git log --since="1 week ago" -- test_scripts/checkout_test.py` to see exactly what changed in that file recently, helping you figure out if the test itself was altered or if it's catching a real regression.
 
 ---
-
-## Wrap-up
-
-You now have practical grounding in all 24 Week 2 tool concepts. Work through the quizzes in `week-2/quizzes/` — tackle them by tool section, then finish with the 24-question final quiz to confirm everything connects.
