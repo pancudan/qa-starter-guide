@@ -35,6 +35,3 @@
 ## Practica
 - [ ] Continua sa scrii bug report-uri/test case-uri pe [SauceDemo](https://www.saucedemo.com/) sau [the-internet.herokuapp.com](https://the-internet.herokuapp.com/)
 - [ ] Tinteste 10-15 bug report-uri/test case-uri in total pana la sfarsitul saptamanii
-
-## Gata pentru Saptamana 3?
-Daca ai bifat tot ce e mai sus, esti gata sa continui. Daca nu, aloca inca o zi sau doua pentru a consolida punctele slabe inainte sa continui.
