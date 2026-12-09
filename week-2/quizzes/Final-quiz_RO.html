@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Final Saptamana 2</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
+    --border: #e2e4e9; --accent: #4f46e5; --accent-text: #ffffff;
+    --correct: #16a34a; --correct-bg: #dcfce7; --incorrect: #dc2626; --incorrect-bg: #fee2e2;
+    --option-bg: #fafafa; --option-hover: #f0f0ff; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15161a; --card: #1f2024; --text: #f0f0f2; --muted: #9ca0aa;
+      --border: #30323a; --accent: #818cf8; --accent-text: #1a1a1a;
+      --correct: #4ade80; --correct-bg: #14321f; --incorrect: #f87171; --incorrect-bg: #3a1a1a;
+      --option-bg: #2a2b30; --option-hover: #33344a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15161a; --card: #1f2024; --text: #f0f0f2; --muted: #9ca0aa;
+    --border: #30323a; --accent: #818cf8; --accent-text: #1a1a1a;
+    --correct: #4ade80; --correct-bg: #14321f; --incorrect: #f87171; --incorrect-bg: #3a1a1a;
+    --option-bg: #2a2b30; --option-hover: #33344a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  header p { color: var(--muted); margin: 0; font-size: 0.9rem; }
+  #progress-bar-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 20px 0; }
+  #progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+  .q-counter { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .q-prompt { font-size: 1.1rem; font-weight: 600; margin-bottom: 18px; line-height: 1.4; }
+  .option { display: block; width: 100%; text-align: left; background: var(--option-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 16px; margin-bottom: 10px; font-size: 0.98rem; color: var(--text); cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease; }
+  .option:hover:not(:disabled) { background: var(--option-hover); border-color: var(--accent); }
+  .option:disabled { cursor: default; }
+  .option.correct { background: var(--correct-bg); border-color: var(--correct); color: var(--text); }
+  .option.incorrect { background: var(--incorrect-bg); border-color: var(--incorrect); color: var(--text); }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; line-height: 1.5; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: var(--correct-bg); color: var(--text); }
+  .feedback.incorrect-fb { background: var(--incorrect-bg); color: var(--text); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .nav-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+  button.next-btn, button.restart-btn { background: var(--accent); color: var(--accent-text); border: none;
+    border-radius: 999px; padding: 10px 22px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: none; }
+  button.next-btn.show, button.restart-btn.show { display: inline-block; }
+  #result-card { text-align: center; display: none; }
+  #result-card.show { display: block; }
+  #result-card .score { font-size: 2.4rem; font-weight: 700; color: var(--accent); margin: 10px 0; }
+  #result-card p { color: var(--muted); margin: 0 0 20px; }
+  #quiz-body.hide { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Saptamana 2 — Quiz Final</h1>
+    <p>24 de intrebari care acopera Jira, Postman, SQL si Git</p>
+  </header>
+  <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
+  <div id="quiz-body">
+    <div class="card">
+      <div class="q-counter" id="q-counter">Question 1 of 5</div>
+      <div class="q-prompt" id="q-prompt"></div>
+      <div id="options-container"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
+    </div>
+  </div>
+  <div class="card" id="result-card">
+    <div class="q-counter">Quiz Complet</div>
+    <div class="score" id="score-text"></div>
+    <p id="score-sub"></p>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
+  </div>
+</div>
+<script>
+const questions = [
+  {
+    "prompt": "Ce tip de issue Jira este folosit pentru a raporta ceva stricat?",
+    "options": [
+      "Epic",
+      "Bug",
+      "Story",
+      "Task"
+    ],
+    "correct": 1,
+    "explanation": "Un Bug urmareste ceva ce nu functioneaza cum ar trebui."
+  },
+  {
+    "prompt": "Ce este un 'workflow' in Jira?",
+    "options": [
+      "O lista a utilizatorilor",
+      "Secventa de statusuri prin care trece un issue",
+      "Un tip de dashboard",
+      "Un filtru salvat"
+    ],
+    "correct": 1,
+    "explanation": "Un workflow defineste statusurile in care poate fi un issue si tranzitiile permise."
+  },
+  {
+    "prompt": "In Jira, care camp reflecta de obicei urgenta de business?",
+    "options": [
+      "Severity",
+      "Priority",
+      "Status",
+      "Assignee"
+    ],
+    "correct": 1,
+    "explanation": "Priority reflecta urgenta; Severity reflecta impactul tehnic."
+  },
+  {
+    "prompt": "Ce inseamna JQL?",
+    "options": [
+      "Jira Query Language",
+      "Java Query Logic",
+      "Jira Quick Lookup",
+      "Joined Query List"
+    ],
+    "correct": 0,
+    "explanation": "JQL = Jira Query Language, folosit pentru a cauta/filtra issue-uri."
+  },
+  {
+    "prompt": "Care este diferenta cheie dintre boards-urile Scrum si Kanban?",
+    "options": [
+      "Nicio diferenta",
+      "Scrum foloseste sprinturi fixe; Kanban este flux continuu",
+      "Kanban nu poate arata bug-uri",
+      "Scrum nu are backlog"
+    ],
+    "correct": 1,
+    "explanation": "Scrum organizeaza munca in sprinturi time-boxed; Kanban curge continuu."
+  },
+  {
+    "prompt": "De ce ai lega doua issue-uri Jira impreuna?",
+    "options": [
+      "Este necesar fara scop",
+      "Pentru a arata o relatie, precum blocare sau duplicate",
+      "Sterge un issue",
+      "Doar adminii pot lega issue-uri"
+    ],
+    "correct": 1,
+    "explanation": "Legarea arata relatii semnificative, precum dependente sau duplicate."
+  },
+  {
+    "prompt": "Care metoda HTTP recupereaza date fara a schimba nimic?",
+    "options": [
+      "POST",
+      "GET",
+      "DELETE",
+      "PUT"
+    ],
+    "correct": 1,
+    "explanation": "GET recupereaza date si nu ar trebui sa modifice starea serverului."
+  },
+  {
+    "prompt": "Ce inseamna un cod de status 404?",
+    "options": [
+      "Resursa negasita",
+      "Succes",
+      "Serverul s-a blocat",
+      "Request prea mare"
+    ],
+    "correct": 0,
+    "explanation": "404 inseamna ca resursa ceruta nu exista la acel endpoint."
+  },
+  {
+    "prompt": "Care este diferenta dintre un parametru de query si unul de path?",
+    "options": [
+      "Nicio diferenta",
+      "Parametrii de query apar dupa '?'; parametrii de path fac parte din path-ul URL-ului",
+      "Parametrii de path sunt mereu optionali",
+      "Parametrii de query pot fi doar numere"
+    ],
+    "correct": 1,
+    "explanation": "Parametrii de query urmeaza '?key=value'; parametrii de path sunt incorporati in path-ul URL-ului."
+  },
+  {
+    "prompt": "Ce este o Collection Postman?",
+    "options": [
+      "Un singur request",
+      "Un grup de request-uri salvate organizate impreuna",
+      "O variabila de environment",
+      "Un framework de testare"
+    ],
+    "correct": 1,
+    "explanation": "O Collection grupeaza request-uri conexe pentru organizare si reutilizare."
+  },
+  {
+    "prompt": "Pentru ce este folosit un 'Environment' Postman?",
+    "options": [
+      "Schimbarea temei de culoare",
+      "Stocarea variabilelor specifice unui context (dev/staging/prod)",
+      "Stergerea request-urilor",
+      "Doar stocarea parolelor"
+    ],
+    "correct": 1,
+    "explanation": "Environments contin seturi de variabile pentru a schimba contexte fara a rescrie request-urile."
+  },
+  {
+    "prompt": "Care este scopul unui script de test Postman?",
+    "options": [
+      "Pentru a incetini request-urile",
+      "Pentru a verifica automat ceva despre raspuns",
+      "Pentru a schimba metoda HTTP",
+      "Scripturile de test nu exista in Postman"
+    ],
+    "correct": 1,
+    "explanation": "Scripturile de test iti permit sa verifici automat lucruri despre raspuns."
+  },
+  {
+    "prompt": "Ce face clauza WHERE in SQL?",
+    "options": [
+      "Nimic, e optionala",
+      "Filtreaza randurile bazat pe o conditie",
+      "Sorteaza rezultatele",
+      "Sterge randurile care nu se potrivesc"
+    ],
+    "correct": 1,
+    "explanation": "WHERE filtreaza ce randuri sunt returnate bazat pe o conditie."
+  },
+  {
+    "prompt": "Ce returneaza un INNER JOIN?",
+    "options": [
+      "Toate randurile indiferent de potrivire",
+      "Doar randurile unde exista potrivire in ambele tabele",
+      "Doar randurile din tabelul din stanga",
+      "Nu e SQL valid"
+    ],
+    "correct": 1,
+    "explanation": "INNER JOIN returneaza doar randurile unde conditia se potriveste in ambele tabele."
+  },
+  {
+    "prompt": "Ce returneaza COUNT(*)?",
+    "options": [
+      "Suma coloanelor numerice",
+      "Numarul de randuri care se potrivesc",
+      "Valoarea medie",
+      "Numele coloanelor"
+    ],
+    "correct": 1,
+    "explanation": "COUNT(*) returneaza numarul total de randuri care se potrivesc cu query-ul."
+  },
+  {
+    "prompt": "Ce face GROUP BY?",
+    "options": [
+      "Sterge duplicate",
+      "Grupeaza randurile care partajeaza o valoare, adesea cu functii de agregare",
+      "Sorteaza alfabetic",
+      "Creeaza un tabel nou"
+    ],
+    "correct": 1,
+    "explanation": "GROUP BY colecteaza randurile cu valori comune, adesea cu COUNT/SUM/AVG."
+  },
+  {
+    "prompt": "Care este pericolul UPDATE sau DELETE fara o clauza WHERE?",
+    "options": [
+      "Niciun pericol",
+      "Se aplica la fiecare rand din tabel",
+      "Query-ul nu va rula",
+      "Nu se intampla nimic"
+    ],
+    "correct": 1,
+    "explanation": "Fara WHERE, comanda afecteaza toate randurile — o greseala comuna costisitoare."
+  },
+  {
+    "prompt": "Ce este o Primary Key?",
+    "options": [
+      "Orice coloana text",
+      "O coloana care identifica unic fiecare rand dintr-un tabel",
+      "O coloana cu duplicate permise",
+      "O parola de baza de date"
+    ],
+    "correct": 1,
+    "explanation": "O Primary Key identifica unic fiecare rand — fara duplicate permise."
+  },
+  {
+    "prompt": "Ce face `git clone <url>`?",
+    "options": [
+      "Creeaza un repo nou, gol",
+      "Copiaza un repository remote existent local",
+      "Sterge un repo remote",
+      "Combina doua repo-uri"
+    ],
+    "correct": 1,
+    "explanation": "git clone descarca o copie completa a unui repository remote existent."
+  },
+  {
+    "prompt": "Ce face `git commit -m \"mesaj\"`?",
+    "options": [
+      "Sterge schimbarile staged",
+      "Salveaza schimbarile staged ca un instantaneu nou cu o descriere",
+      "Trimite la remote",
+      "Creeaza un branch"
+    ],
+    "correct": 1,
+    "explanation": "git commit salveaza instantaneul staged in istoricul local al repository-ului."
+  },
+  {
+    "prompt": "De ce folosi branch-uri de feature in loc ca toata lumea sa lucreze pe 'main'?",
+    "options": [
+      "Niciun motiv, adauga complexitate",
+      "Izoleaza munca in desfasurare, reducand riscul pentru codul principal",
+      "Sterge branch-ul main",
+      "Doar o persoana poate folosi branch-uri"
+    ],
+    "correct": 1,
+    "explanation": "Branch-urile de feature permit munca in paralel fara a risca branch-ul principal stabil."
+  },
+  {
+    "prompt": "Ce face `git pull`?",
+    "options": [
+      "Incarca schimbari in remote",
+      "Aduce si combina schimbari remote in branch-ul tau curent",
+      "Sterge schimbari locale",
+      "Creeaza un repo remote nou"
+    ],
+    "correct": 1,
+    "explanation": "git pull descarca si combina schimbari remote in branch-ul tau local."
+  },
+  {
+    "prompt": "Ce cauzeaza un conflict de merge Git?",
+    "options": [
+      "Rularea prea frecventa a git status",
+      "Doua branch-uri au schimbat aceleasi linii incompatibil",
+      "Crearea unui branch nou",
+      "Clonarea unui repository"
+    ],
+    "correct": 1,
+    "explanation": "Conflictele apar cand Git nu poate reconcilia automat schimbari diferite la aceleasi linii."
+  },
+  {
+    "prompt": "Ce arata `git log`?",
+    "options": [
+      "Doar fisierele din directorul de lucru",
+      "Istoricul de commit-uri, inclusiv mesaje, autori si date",
+      "Schimbari live necommis-e",
+      "Doar repository-uri remote"
+    ],
+    "correct": 1,
+    "explanation": "git log afiseaza istoricul cronologic al commit-urilor repository-ului."
+  }
+];
+let current = 0, score = 0, answered = false;
+const qCounter = document.getElementById('q-counter');
+const qPrompt = document.getElementById('q-prompt');
+const optionsContainer = document.getElementById('options-container');
+const feedback = document.getElementById('feedback');
+const nextBtn = document.getElementById('next-btn');
+const restartBtn = document.getElementById('restart-btn');
+const quizBody = document.getElementById('quiz-body');
+const resultCard = document.getElementById('result-card');
+const scoreText = document.getElementById('score-text');
+const scoreSub = document.getElementById('score-sub');
+const progressFill = document.getElementById('progress-bar-fill');
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
+  qPrompt.textContent = q.prompt;
+  optionsContainer.innerHTML = '';
+  feedback.className = 'feedback';
+  feedback.textContent = '';
+  nextBtn.classList.remove('show');
+  progressFill.style.width = `${(current / questions.length) * 100}%`;
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectAnswer(idx));
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const buttons = optionsContainer.querySelectorAll('.option');
+  buttons.forEach((b) => (b.disabled = true));
+  if (idx === q.correct) {
+    score++;
+    buttons[idx].classList.add('correct');
+    feedback.className = 'feedback correct-fb show';
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
+  } else {
+    buttons[idx].classList.add('incorrect');
+    buttons[q.correct].classList.add('correct');
+    feedback.className = 'feedback incorrect-fb show';
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
+  }
+  nextBtn.classList.add('show');
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
+}
+
+nextBtn.addEventListener('click', () => {
+  current++;
+  if (current < questions.length) { renderQuestion(); } else { showResults(); }
+});
+
+function showResults() {
+  progressFill.style.width = '100%';
+  quizBody.classList.add('hide');
+  resultCard.classList.add('show');
+  scoreText.textContent = `${score} / ${questions.length}`;
+  let msg;
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
+  scoreSub.textContent = msg;
+}
+
+restartBtn.addEventListener('click', () => {
+  current = 0; score = 0;
+  quizBody.classList.remove('hide');
+  resultCard.classList.remove('show');
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: SQL SELECT & WHERE</title>
+<title>Quiz: SQL SELECT si WHERE</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>SQL — SELECT & WHERE</h1>
-    <p>5 questions</p>
+    <h1>SQL — SELECT si WHERE</h1>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,42 +74,42 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does `SELECT * FROM users;` do?",
+    "prompt": "Ce face `SELECT * FROM users;`?",
     "options": [
-      "Deletes all rows from the users table",
-      "Retrieves all columns and rows from the users table",
-      "Creates a new users table",
-      "Retrieves only the first row"
+      "Sterge toate randurile din tabelul users",
+      "Recupereaza toate coloanele si randurile din tabelul users",
+      "Creeaza un tabel nou users",
+      "Recupereaza doar primul rand"
     ],
     "correct": 1,
-    "explanation": "SELECT * retrieves all columns; without a WHERE clause, it returns all rows too."
+    "explanation": "SELECT * recupereaza toate coloanele; fara o clauza WHERE, returneaza si toate randurile."
   },
   {
-    "prompt": "What does the WHERE clause do in a SELECT query?",
+    "prompt": "Ce face clauza WHERE intr-un query SELECT?",
     "options": [
-      "Nothing, it's optional decoration",
-      "Filters rows based on a specified condition",
-      "Sorts the results alphabetically",
-      "Deletes rows that don't match the condition"
+      "Nimic, este decoratie optionala",
+      "Filtreaza randurile bazat pe o conditie specificata",
+      "Sorteaza rezultatele alfabetic",
+      "Sterge randurile care nu se potrivesc"
     ],
     "correct": 1,
-    "explanation": "WHERE filters which rows are returned, based on the condition specified."
+    "explanation": "WHERE filtreaza ce randuri sunt returnate, bazat pe conditia specificata."
   },
   {
-    "prompt": "Which query finds users with status 'active'?",
+    "prompt": "Care query gaseste utilizatorii cu statusul 'active'?",
     "options": [
       "SELECT * FROM users WHERE status = 'active';",
       "SELECT * FROM users SORT status = 'active';",
@@ -117,29 +117,29 @@ const questions = [
       "SELECT status FROM active;"
     ],
     "correct": 0,
-    "explanation": "This is correct standard SQL syntax for filtering rows by a column's value."
+    "explanation": "Aceasta este sintaxa SQL standard corecta pentru filtrarea randurilor dupa valoarea unei coloane."
   },
   {
-    "prompt": "What does `SELECT name, email FROM users WHERE id = 5;` return?",
+    "prompt": "Ce returneaza `SELECT name, email FROM users WHERE id = 5;`?",
     "options": [
-      "Every column for the user with id 5",
-      "Only the name and email columns, for the row where id equals 5",
-      "All rows where name or email equals 5",
-      "Nothing, this query is invalid"
+      "Fiecare coloana pentru utilizatorul cu id 5",
+      "Doar coloanele name si email, pentru randul unde id este egal cu 5",
+      "Toate randurile unde name sau email este egal cu 5",
+      "Nimic, acest query este invalid"
     ],
     "correct": 1,
-    "explanation": "Listing specific column names after SELECT returns only those columns, filtered by the WHERE condition."
+    "explanation": "Listarea numelor specifice de coloane dupa SELECT returneaza doar acele coloane, filtrate de conditia WHERE."
   },
   {
-    "prompt": "Why might a QA tester need to run a SELECT query during testing?",
+    "prompt": "De ce ar putea un tester QA sa ruleze un query SELECT in timpul testarii?",
     "options": [
-      "QA never needs to query databases",
-      "To directly verify that data was saved/updated correctly in the database, beyond what the UI shows",
-      "SELECT queries can only be run by developers",
-      "To permanently delete test data"
+      "QA nu are niciodata nevoie sa interogheze baze de date",
+      "Pentru a verifica direct ca datele au fost salvate/actualizate corect in baza de date, dincolo de ce arata UI-ul",
+      "Query-urile SELECT pot fi rulate doar de dezvoltatori",
+      "Pentru a sterge permanent datele de test"
     ],
     "correct": 1,
-    "explanation": "Querying the database directly lets QA confirm the actual stored data matches expectations, which the UI alone might not reveal."
+    "explanation": "Interogarea bazei de date direct permite QA sa confirme ca datele stocate real se potrivesc cu asteptarile, ceea ce UI-ul singur ar putea sa nu dezvaluie."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

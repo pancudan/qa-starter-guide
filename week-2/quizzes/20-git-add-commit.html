@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: Git add & commit</title>
+<title>Quiz: Git add si commit</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Git — add & commit</h1>
-    <p>5 questions</p>
+    <h1>Git — add si commit</h1>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,72 +74,72 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does `git add <file>` do?",
+    "prompt": "Ce face `git add <file>`?",
     "options": [
-      "Permanently saves the file's change history",
-      "Stages the file, marking it to be included in the next commit",
-      "Uploads the file to GitHub",
-      "Deletes the file from the repository"
+      "Salveaza permanent istoricul schimbarilor fisierului",
+      "Pregateste (staging) fisierul, marcandu-l pentru a fi inclus in urmatorul commit",
+      "Incarca fisierul pe GitHub",
+      "Sterge fisierul din repository"
     ],
     "correct": 1,
-    "explanation": "git add stages a file's changes, preparing them to be included in the next commit \u2014 it does not save them permanently yet."
+    "explanation": "git add pregateste schimbarile unui fisier, pregatindu-le pentru a fi incluse in urmatorul commit — nu le salveaza inca permanent."
   },
   {
-    "prompt": "What does `git commit -m \"message\"` do?",
+    "prompt": "Ce face `git commit -m \"mesaj\"`?",
     "options": [
-      "Deletes all staged changes",
-      "Saves the currently staged changes as a new snapshot in the repository's history, with a description",
-      "Pushes changes to the remote server",
-      "Creates a new branch"
+      "Sterge toate schimbarile pregatite",
+      "Salveaza schimbarile pregatite curente ca un instantaneu nou in istoricul repository-ului, cu o descriere",
+      "Trimite schimbarile la serverul remote",
+      "Creeaza un branch nou"
     ],
     "correct": 1,
-    "explanation": "git commit saves the staged snapshot into the local repository's history, along with a descriptive message."
+    "explanation": "git commit salveaza instantaneul pregatit in istoricul local al repository-ului, impreuna cu un mesaj descriptiv."
   },
   {
-    "prompt": "Why is a clear, descriptive commit message important?",
+    "prompt": "De ce este important un mesaj de commit clar, descriptiv?",
     "options": [
-      "It isn't important, commit messages are never read",
-      "It helps anyone (including future you) understand what changed and why, when reviewing history",
-      "Commit messages are only visible to the original author",
-      "Git requires messages to be exactly one word"
+      "Nu este important, mesajele de commit nu sunt niciodata citite",
+      "Ajuta pe oricine (inclusiv tu din viitor) sa inteleaga ce s-a schimbat si de ce, cand revizuieste istoricul",
+      "Mesajele de commit sunt vizibile doar pentru autorul original",
+      "Git cere mesaje de exact un cuvant"
     ],
     "correct": 1,
-    "explanation": "Good commit messages make the project's history understandable and useful when debugging or reviewing past changes."
+    "explanation": "Mesajele de commit bune fac istoricul proiectului usor de inteles si util la depanarea sau revizuirea schimbarilor trecute."
   },
   {
-    "prompt": "What's the difference between 'staged' and 'committed' changes?",
+    "prompt": "Care este diferenta dintre schimbari 'staged' si 'committed'?",
     "options": [
-      "They are the same thing",
-      "Staged changes are marked for the next commit but not yet saved to history; committed changes are permanently saved as a snapshot",
-      "Committed changes can be edited freely with no trace",
-      "Staged changes are already on the remote server"
+      "Sunt acelasi lucru",
+      "Schimbarile staged sunt marcate pentru urmatorul commit dar inca nesalvate in istoric; schimbarile committed sunt salvate permanent ca un instantaneu",
+      "Schimbarile committed pot fi editate liber fara urma",
+      "Schimbarile staged sunt deja pe serverul remote"
     ],
     "correct": 1,
-    "explanation": "Staging (git add) prepares changes; committing (git commit) actually saves that snapshot into the repository's permanent history."
+    "explanation": "Staging-ul (git add) pregateste schimbarile; commit-ul (git commit) salveaza efectiv acel instantaneu in istoricul permanent al repository-ului."
   },
   {
-    "prompt": "If you forget to run `git add` before `git commit`, what typically happens?",
+    "prompt": "Daca uiti sa rulezi `git add` inainte de `git commit`, ce se intampla de obicei?",
     "options": [
-      "Git commits everything automatically regardless",
-      "Nothing gets committed, since there's nothing staged (unless you use shortcuts like `git commit -a`)",
-      "Git deletes your unstaged changes",
-      "Your computer crashes"
+      "Git face commit la tot automat indiferent",
+      "Nimic nu este commis, din moment ce nu exista nimic staged (decat daca folosesti shortcut-uri precum `git commit -a`)",
+      "Git iti sterge schimbarile unstaged",
+      "Calculatorul tau se blocheaza"
     ],
     "correct": 1,
-    "explanation": "Without staging, there's nothing for a plain `git commit` to save \u2014 your changes remain unstaged and untouched by the commit."
+    "explanation": "Fara staging, nu exista nimic pentru un `git commit` simplu de salvat — schimbarile tale raman unstaged si neatinse de commit."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

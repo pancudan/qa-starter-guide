@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: Postman Environments & Variables</title>
+<title>Quiz: Environments si Variabile in Postman</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Postman — Environments & Variables</h1>
-    <p>5 questions</p>
+    <h1>Postman — Environments si Variabile</h1>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,72 +74,72 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What is a Postman 'Environment' used for?",
+    "prompt": "Pentru ce este folosit un 'Environment' in Postman?",
     "options": [
-      "Changing the color theme of Postman",
-      "Storing a set of variables (like base URLs or tokens) specific to a context, e.g., 'staging' vs. 'production'",
-      "Deleting unused requests",
-      "Only for storing passwords, nothing else"
+      "Schimbarea temei de culoare a Postman",
+      "Stocarea unui set de variabile (precum base URLs sau tokens) specific unui context, de ex. 'staging' vs. 'production'",
+      "Stergerea request-urilor nefolosite",
+      "Doar pentru stocarea parolelor, nimic altceva"
     ],
     "correct": 1,
-    "explanation": "Environments hold variable sets so you can switch contexts (e.g., staging vs. production) without rewriting every request."
+    "explanation": "Environments contin seturi de variabile astfel incat sa poti schimba contexte (de ex., staging vs. production) fara a rescrie fiecare request."
   },
   {
-    "prompt": "Why use a variable like `{{base_url}}` instead of hardcoding the full URL in every request?",
+    "prompt": "De ce ai folosi o variabila precum `{{base_url}}` in loc sa scrii codat URL-ul complet in fiecare request?",
     "options": [
-      "There's no benefit, it's just a stylistic choice",
-      "So you can switch environments (dev/staging/prod) without editing every single request",
-      "Variables make requests run faster over the network",
-      "Hardcoded URLs are not allowed in Postman"
+      "Nu exista niciun beneficiu, este doar o alegere stilistica",
+      "Astfel incat sa poti schimba environment-uri (dev/staging/prod) fara a edita fiecare request in parte",
+      "Variabilele fac request-urile sa ruleze mai rapid in retea",
+      "URL-urile hardcodate nu sunt permise in Postman"
     ],
     "correct": 1,
-    "explanation": "Using variables means changing one environment setting updates the URL everywhere it's used, instead of editing every request individually."
+    "explanation": "Folosirea variabilelor inseamna ca schimbarea unei setari de environment actualizeaza URL-ul peste tot unde este folosit, in loc sa editezi fiecare request individual."
   },
   {
-    "prompt": "Where would you typically store a reusable authentication token across multiple requests?",
+    "prompt": "Unde ai stoca de obicei un token de autentificare reutilizabil pentru mai multe request-uri?",
     "options": [
-      "Hardcoded into every single request body",
-      "As an environment variable",
-      "It cannot be reused, must be re-entered every time",
-      "In the HTTP method field"
+      "Hardcodat in fiecare request body",
+      "Ca o variabila de environment",
+      "Nu poate fi reutilizat, trebuie reintrodus de fiecare data",
+      "In campul metodei HTTP"
     ],
     "correct": 1,
-    "explanation": "Storing the token as an environment variable lets every request in that environment reference it consistently."
+    "explanation": "Stocarea token-ului ca o variabila de environment ii permite fiecarui request din acel environment sa il refere consistent."
   },
   {
-    "prompt": "What's a practical risk of hardcoding sensitive data (like API keys) directly into requests instead of variables?",
+    "prompt": "Care este un risc practic al hardcodarii datelor sensibile (precum API keys) direct in request-uri in loc de variabile?",
     "options": [
-      "There is no risk",
-      "If you share or export the collection, the sensitive data goes with it in plain text",
-      "Hardcoding makes requests run faster",
-      "Postman blocks hardcoded values automatically"
+      "Nu exista niciun risc",
+      "Daca partajezi sau exporti collection-ul, datele sensibile merg cu el in text clar",
+      "Hardcodarea face request-urile sa ruleze mai rapid",
+      "Postman blocheaza automat valorile hardcodate"
     ],
     "correct": 1,
-    "explanation": "Hardcoded sensitive values get exposed if the collection is shared or exported \u2014 variables (especially secret-type ones) are safer."
+    "explanation": "Valorile sensibile hardcodate sunt expuse daca collection-ul este partajat sau exportat — variabilele (in special cele de tip secret) sunt mai sigure."
   },
   {
-    "prompt": "Can you have multiple environments (e.g., Dev, Staging, Prod) and switch between them easily?",
+    "prompt": "Poti avea mai multe environments (de ex., Dev, Staging, Prod) si sa comuti usor intre ele?",
     "options": [
-      "No, Postman only supports one environment per collection",
-      "Yes, Postman lets you create multiple environments and switch via a dropdown",
-      "Switching environments requires reinstalling Postman",
-      "Only one environment can ever exist per account"
+      "Nu, Postman suporta doar un environment per collection",
+      "Da, Postman iti permite sa creezi mai multe environments si sa comuti via un dropdown",
+      "Comutarea intre environments necesita reinstalarea Postman",
+      "Doar un environment poate exista vreodata per cont"
     ],
     "correct": 1,
-    "explanation": "Postman supports multiple environments, switchable from a simple dropdown, which is one of its most useful features for testing across contexts."
+    "explanation": "Postman suporta mai multe environments, comutabile dintr-un simplu dropdown, ceea ce este una din cele mai utile caracteristici ale sale pentru testare in diferite contexte."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

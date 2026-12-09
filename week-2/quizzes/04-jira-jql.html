@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: Jira Filters & JQL</title>
+<title>Quiz: Filtre si JQL in Jira</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Jira — Filters & JQL</h1>
-    <p>5 questions</p>
+    <h1>Jira — Filtre si JQL</h1>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,20 +74,20 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does JQL stand for?",
+    "prompt": "Ce inseamna JQL?",
     "options": [
       "Jira Query Language",
       "Java Query Logic",
@@ -95,10 +95,10 @@ const questions = [
       "Joined Query List"
     ],
     "correct": 0,
-    "explanation": "JQL = Jira Query Language, used to search and filter issues with specific criteria."
+    "explanation": "JQL = Jira Query Language, folosit pentru a cauta si filtra issue-uri cu criterii specifice."
   },
   {
-    "prompt": "Which JQL snippet would find all open bugs assigned to you?",
+    "prompt": "Care fragment JQL ar gasi toate bug-urile deschise asignate tie?",
     "options": [
       "type = Bug AND status = Done",
       "type = Bug AND assignee = currentUser() AND status != Done",
@@ -106,21 +106,21 @@ const questions = [
       "assignee = everyone"
     ],
     "correct": 1,
-    "explanation": "This combines issue type, current user, and status to filter exactly for your open bugs."
+    "explanation": "Aceasta combina tipul de issue, utilizatorul curent si statusul pentru a filtra exact bug-urile tale deschise."
   },
   {
-    "prompt": "What is a 'saved filter' used for in Jira?",
+    "prompt": "Pentru ce este folosit un 'filtru salvat' in Jira?",
     "options": [
-      "Permanently deleting issues",
-      "Reusing a specific search/query without rebuilding it every time",
-      "Changing a project's workflow",
-      "Sending automatic emails to clients"
+      "Stergerea permanenta a issue-urilor",
+      "Reutilizarea unei cautari/query specifice fara a o reconstrui de fiecare data",
+      "Schimbarea workflow-ului unui proiect",
+      "Trimiterea automata de email-uri catre clienti"
     ],
     "correct": 1,
-    "explanation": "Saved filters let you store a JQL query so you (or your team) can reuse it quickly, e.g., on a dashboard."
+    "explanation": "Filtrele salvate iti permit sa stochezi un query JQL pentru a-l reutiliza rapid, de ex. pe un dashboard."
   },
   {
-    "prompt": "Which operator would you use in JQL to find issues created in the last 7 days?",
+    "prompt": "Ce operator ai folosi in JQL pentru a gasi issue-uri create in ultimele 7 zile?",
     "options": [
       "created >= -7d",
       "created == old",
@@ -128,18 +128,18 @@ const questions = [
       "time(7)"
     ],
     "correct": 0,
-    "explanation": "JQL supports relative date math like '-7d' to mean 7 days ago."
+    "explanation": "JQL suporta matematica de date relative precum '-7d' pentru a insemna acum 7 zile."
   },
   {
-    "prompt": "Why is JQL useful for QA specifically?",
+    "prompt": "De ce este JQL util special pentru QA?",
     "options": [
-      "It isn't useful for QA, only developers use it",
-      "It lets QA quickly find things like 'all bugs I reported that are still open' or 'all critical bugs in this sprint'",
-      "JQL can only search for completed tickets",
-      "JQL replaces the need for test cases"
+      "Nu este util pentru QA, doar dezvoltatorii il folosesc",
+      "Permite QA sa gaseasca rapid lucruri precum 'toate bug-urile raportate de mine care sunt inca deschise' sau 'toate bug-urile critice din acest sprint'",
+      "JQL poate cauta doar tichete completate",
+      "JQL inlocuieste nevoia de test case-uri"
     ],
     "correct": 1,
-    "explanation": "JQL helps QA quickly surface exactly the subset of issues relevant to their work, without manually scanning the whole board."
+    "explanation": "JQL ajuta QA sa scoata rapid la suprafata exact subsetul de issue-uri relevante pentru munca lor, fara a scana manual intregul board."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

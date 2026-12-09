@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: Git push & pull</title>
+<title>Quiz: Git push si pull</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Git — push & pull</h1>
-    <p>5 questions</p>
+    <h1>Git — push si pull</h1>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,72 +74,72 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does `git push` do?",
+    "prompt": "Ce face `git push`?",
     "options": [
-      "Downloads changes from the remote repository",
-      "Uploads your local committed changes to the remote repository",
-      "Deletes a branch from the remote",
-      "Creates a new local repository"
+      "Descarca schimbari din repository-ul remote",
+      "Incarca schimbarile tale locale committed in repository-ul remote",
+      "Sterge un branch din remote",
+      "Creeaza un repository local nou"
     ],
     "correct": 1,
-    "explanation": "git push sends your local commits up to the remote repository (like GitHub), making them available to others."
+    "explanation": "git push trimite commit-urile tale locale catre repository-ul remote (precum GitHub), facandu-le disponibile altora."
   },
   {
-    "prompt": "What does `git pull` do?",
+    "prompt": "Ce face `git pull`?",
     "options": [
-      "Uploads changes to the remote",
-      "Fetches changes from the remote repository and merges them into your current local branch",
-      "Deletes your local changes",
-      "Creates a new remote repository"
+      "Incarca schimbari in remote",
+      "Aduce schimbari din repository-ul remote si le combina in branch-ul tau local curent",
+      "Sterge schimbarile tale locale",
+      "Creeaza un repository remote nou"
     ],
     "correct": 1,
-    "explanation": "git pull downloads changes from the remote and merges them into your current branch, keeping you up to date."
+    "explanation": "git pull descarca schimbari din remote si le combina in branch-ul tau curent, mentinandu-te la zi."
   },
   {
-    "prompt": "Why would you run `git pull` before starting new work?",
+    "prompt": "De ce ai rula `git pull` inainte sa incepi munca noua?",
     "options": [
-      "It's unnecessary, local and remote are always identical",
-      "To make sure you're working from the latest version of the code, avoiding conflicts from outdated work",
-      "Pull only works after you've already pushed",
-      "Pulling deletes all your local changes automatically"
+      "Este inutil, local si remote sunt mereu identice",
+      "Pentru a te asigura ca lucrezi pe cea mai recenta versiune a codului, evitand conflicte din munca invechita",
+      "Pull functioneaza doar dupa ce ai facut deja push",
+      "Pull-ul iti sterge automat toate schimbarile locale"
     ],
     "correct": 1,
-    "explanation": "Pulling first ensures you're building on the most recent code, reducing the chance of conflicts with others' changes."
+    "explanation": "Tragerea mai intai te asigura ca te bazezi pe cel mai recent cod, reducand sansa de conflicte cu schimbarile altora."
   },
   {
-    "prompt": "What might happen if you `git push` but someone else already pushed conflicting changes?",
+    "prompt": "Ce s-ar putea intampla daca faci `git push` dar altcineva a trimis deja schimbari in conflict?",
     "options": [
-      "Your push succeeds silently with no issue",
-      "Git will typically reject the push until you pull and resolve any differences/conflicts first",
-      "The remote repository gets deleted",
-      "Git automatically deletes the other person's changes"
+      "Push-ul tau reuseste silentios fara probleme",
+      "Git va respinge de obicei push-ul pana tragi si rezolvi orice diferente/conflicte mai intai",
+      "Repository-ul remote este sters",
+      "Git sterge automat schimbarile celeilalte persoane"
     ],
     "correct": 1,
-    "explanation": "Git protects against overwriting others' work \u2014 you usually need to pull (and resolve conflicts, if any) before pushing successfully."
+    "explanation": "Git protejeaza impotriva suprascrierii muncii altora — de obicei trebuie sa tragi (si sa rezolvi conflicte, daca exista) inainte de a face push cu succes."
   },
   {
-    "prompt": "As a tester working with test scripts in a repo, why would push/pull matter to you?",
+    "prompt": "Ca tester care lucreaza cu scripturi de test intr-un repo, de ce ar conta push/pull pentru tine?",
     "options": [
-      "It wouldn't, testers never interact with repositories",
-      "To share your test scripts with the team (push) and get the latest scripts/code others have added (pull)",
-      "Push and pull only apply to binary files, never scripts",
-      "These commands are automatically run with no tester involvement ever needed"
+      "Nu ar conta, testerii nu interactioneaza niciodata cu repository-uri",
+      "Pentru a partaja scripturile tale de test cu echipa (push) si a obtine cele mai recente scripturi/cod pe care altii le-au adaugat (pull)",
+      "Push si pull se aplica doar fisierelor binare, niciodata scripturilor",
+      "Aceste comenzi ruleaza automat fara ca testerul sa fie vreodata implicat"
     ],
     "correct": 1,
-    "explanation": "If you maintain test scripts or automation in a repo, push/pull are how you share your work and stay synced with teammates' changes."
+    "explanation": "Daca mentii scripturi de test sau automatizare intr-un repo, push/pull sunt modul in care iti partajezi munca si ramai sincronizat cu schimbarile colegilor."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

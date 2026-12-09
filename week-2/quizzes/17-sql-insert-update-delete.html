@@ -65,7 +65,7 @@
 <div class="wrap">
   <header>
     <h1>SQL — INSERT, UPDATE, DELETE</h1>
-    <p>5 questions</p>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,53 +74,53 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does INSERT do?",
+    "prompt": "Ce face INSERT?",
     "options": [
-      "Removes a row from a table",
-      "Adds a new row of data into a table",
-      "Changes an existing row's values",
-      "Creates a new table"
+      "Elimina un rand dintr-un tabel",
+      "Adauga un rand nou de date intr-un tabel",
+      "Schimba valorile unui rand existent",
+      "Creeaza un tabel nou"
     ],
     "correct": 1,
-    "explanation": "INSERT adds a new row of data to a specified table."
+    "explanation": "INSERT adauga un rand nou de date intr-un tabel specificat."
   },
   {
-    "prompt": "What does UPDATE do?",
+    "prompt": "Ce face UPDATE?",
     "options": [
-      "Adds a new table",
-      "Modifies existing row(s) in a table",
-      "Deletes a table entirely",
-      "Only reads data, never changes it"
+      "Adauga un tabel nou",
+      "Modifica randul(randurile) existente dintr-un tabel",
+      "Sterge un tabel complet",
+      "Doar citeste date, nu le schimba niciodata"
     ],
     "correct": 1,
-    "explanation": "UPDATE changes the values of existing rows that match a given condition."
+    "explanation": "UPDATE schimba valorile randurilor existente care se potrivesc cu o conditie data."
   },
   {
-    "prompt": "What's the danger of running an UPDATE or DELETE without a WHERE clause?",
+    "prompt": "Care este pericolul rularii unui UPDATE sau DELETE fara o clauza WHERE?",
     "options": [
-      "There is no danger, it's perfectly safe",
-      "It will update or delete every single row in the table",
-      "The query simply won't run",
-      "Nothing happens without WHERE"
+      "Nu exista niciun pericol, este perfect sigur",
+      "Va actualiza sau sterge fiecare rand din tabel",
+      "Query-ul pur si simplu nu va rula",
+      "Nu se intampla nimic fara WHERE"
     ],
     "correct": 1,
-    "explanation": "Without WHERE, UPDATE/DELETE applies to all rows in the table \u2014 a common and costly mistake."
+    "explanation": "Fara WHERE, UPDATE/DELETE se aplica la toate randurile din tabel — o greseala comuna si costisitoare."
   },
   {
-    "prompt": "Which statement deletes all rows where status is 'archived'?",
+    "prompt": "Care instructiune sterge toate randurile unde statusul este 'archived'?",
     "options": [
       "DELETE FROM tickets WHERE status = 'archived';",
       "REMOVE tickets status='archived';",
@@ -128,18 +128,18 @@ const questions = [
       "DROP TABLE tickets WHERE status='archived';"
     ],
     "correct": 0,
-    "explanation": "This is the correct DELETE syntax with a WHERE clause scoping it to only matching rows."
+    "explanation": "Aceasta este sintaxa DELETE corecta cu o clauza WHERE care o limiteaza doar la randurile care se potrivesc."
   },
   {
-    "prompt": "As a QA tester, why would you be cautious running INSERT/UPDATE/DELETE directly on a database during testing?",
+    "prompt": "Ca tester QA, de ce ai fi precaut sa rulezi INSERT/UPDATE/DELETE direct pe o baza de date in timpul testarii?",
     "options": [
-      "There's no reason to be cautious",
-      "These commands directly change real data, so mistakes (especially without WHERE) can corrupt or destroy test or even production data",
-      "These commands only work in read-only mode",
-      "QA is never allowed to use SQL at all"
+      "Nu exista niciun motiv sa fii precaut",
+      "Aceste comenzi schimba direct date reale, deci greselile (mai ales fara WHERE) pot corupe sau distruge date de test sau chiar de productie",
+      "Aceste comenzi functioneaza doar in mod read-only",
+      "QA nu are voie niciodata sa foloseasca SQL"
     ],
     "correct": 1,
-    "explanation": "These commands modify actual data \u2014 a mistake (like a missing WHERE clause) can cause serious, hard-to-reverse damage."
+    "explanation": "Aceste comenzi modifica date reale — o greseala (precum o clauza WHERE lipsa) poate cauza daune serioase, greu de reparat."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz: SQL GROUP BY & ORDER BY</title>
+<title>Quiz: SQL GROUP BY si ORDER BY</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1a1a1a; --muted: #6b7280;
@@ -64,8 +64,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>SQL — GROUP BY & ORDER BY</h1>
-    <p>5 questions</p>
+    <h1>SQL — GROUP BY si ORDER BY</h1>
+    <p>5 intrebari</p>
   </header>
   <div id="progress-bar-track"><div id="progress-bar-fill"></div></div>
   <div id="quiz-body">
@@ -74,53 +74,53 @@
       <div class="q-prompt" id="q-prompt"></div>
       <div id="options-container"></div>
       <div class="feedback" id="feedback"></div>
-      <div class="nav-row"><button class="next-btn" id="next-btn">Next →</button></div>
+      <div class="nav-row"><button class="next-btn" id="next-btn">Urmator →</button></div>
     </div>
   </div>
   <div class="card" id="result-card">
-    <div class="q-counter">Quiz Complete</div>
+    <div class="q-counter">Quiz Complet</div>
     <div class="score" id="score-text"></div>
     <p id="score-sub"></p>
-    <button class="restart-btn show" id="restart-btn">Try Again</button>
+    <button class="restart-btn show" id="restart-btn">Incearca din nou</button>
   </div>
 </div>
 <script>
 const questions = [
   {
-    "prompt": "What does GROUP BY do?",
+    "prompt": "Ce face GROUP BY?",
     "options": [
-      "Deletes duplicate groups",
-      "Groups rows that share a value in a specified column, often used with aggregate functions",
-      "Sorts results alphabetically",
-      "Creates a new table"
+      "Sterge grupuri duplicate",
+      "Grupeaza randurile care partajeaza o valoare intr-o coloana specificata, adesea folosit cu functii de agregare",
+      "Sorteaza rezultatele alfabetic",
+      "Creeaza un tabel nou"
     ],
     "correct": 1,
-    "explanation": "GROUP BY collects rows with the same value in a column into groups, commonly paired with COUNT, SUM, AVG, etc."
+    "explanation": "GROUP BY colecteaza randurile cu aceeasi valoare intr-o coloana in grupuri, folosit in mod comun cu COUNT, SUM, AVG, etc."
   },
   {
-    "prompt": "What would `SELECT status, COUNT(*) FROM bugs GROUP BY status;` return?",
+    "prompt": "Ce ar returna `SELECT status, COUNT(*) FROM bugs GROUP BY status;`?",
     "options": [
-      "A single number",
-      "The count of bugs for each distinct status value",
-      "All bug details",
-      "An error, this query is invalid"
+      "Un singur numar",
+      "Numarul de bug-uri pentru fiecare valoare distincta de status",
+      "Toate detaliile bug-urilor",
+      "O eroare, acest query este invalid"
     ],
     "correct": 1,
-    "explanation": "This groups bugs by their status and counts how many fall into each group \u2014 useful for a quick bug status breakdown."
+    "explanation": "Acesta grupeaza bug-urile dupa statusul lor si numara cate intra in fiecare grup — util pentru o privire rapida asupra distributiei statusurilor bug-urilor."
   },
   {
-    "prompt": "What does ORDER BY do?",
+    "prompt": "Ce face ORDER BY?",
     "options": [
-      "Groups rows by shared values",
-      "Sorts the result set by one or more columns",
-      "Filters rows based on a condition",
-      "Deletes rows in a specific order"
+      "Grupeaza randurile dupa valori comune",
+      "Sorteaza setul de rezultate dupa una sau mai multe coloane",
+      "Filtreaza randurile bazat pe o conditie",
+      "Sterge randurile intr-o ordine specifica"
     ],
     "correct": 1,
-    "explanation": "ORDER BY sorts the returned rows, ascending by default, based on the specified column(s)."
+    "explanation": "ORDER BY sorteaza randurile returnate, implicit crescator, bazat pe coloana(coloanele) specificate."
   },
   {
-    "prompt": "How would you sort results by price from highest to lowest?",
+    "prompt": "Cum ai sorta rezultatele dupa pret de la cel mai mare la cel mai mic?",
     "options": [
       "ORDER BY price ASC",
       "ORDER BY price DESC",
@@ -128,18 +128,18 @@ const questions = [
       "SORT price HIGH"
     ],
     "correct": 1,
-    "explanation": "DESC sorts in descending order (highest to lowest); ASC (the default) sorts ascending."
+    "explanation": "DESC sorteaza descrescator (de la cel mai mare la cel mai mic); ASC (implicit) sorteaza crescator."
   },
   {
-    "prompt": "Why might GROUP BY be useful when testing a reporting/dashboard feature?",
+    "prompt": "De ce ar putea fi GROUP BY util cand testezi un feature de raportare/dashboard?",
     "options": [
-      "It isn't useful for this at all",
-      "To independently verify counts/totals shown on the dashboard by querying the raw data yourself",
-      "GROUP BY can only be used on text data",
-      "It automatically fixes bugs in the dashboard"
+      "Nu este util pentru asta deloc",
+      "Pentru a verifica independent numarari/totaluri afisate pe dashboard, interogand tu insuti datele brute",
+      "GROUP BY poate fi folosit doar pe date text",
+      "Repara automat bug-urile din dashboard"
     ],
     "correct": 1,
-    "explanation": "GROUP BY lets you independently calculate the numbers a dashboard should show, so you can confirm it's displaying them correctly."
+    "explanation": "GROUP BY iti permite sa calculezi independent numerele pe care ar trebui sa le arate un dashboard, astfel incat sa poti confirma ca le afiseaza corect."
   }
 ];
 let current = 0, score = 0, answered = false;
@@ -158,7 +158,7 @@ const progressFill = document.getElementById('progress-bar-fill');
 function renderQuestion() {
   answered = false;
   const q = questions[current];
-  qCounter.textContent = `Question ${current + 1} of ${questions.length}`;
+  qCounter.textContent = `Intrebarea ${current + 1} din ${questions.length}`;
   qPrompt.textContent = q.prompt;
   optionsContainer.innerHTML = '';
   feedback.className = 'feedback';
@@ -184,15 +184,15 @@ function selectAnswer(idx) {
     score++;
     buttons[idx].classList.add('correct');
     feedback.className = 'feedback correct-fb show';
-    feedback.innerHTML = `<strong>Correct!</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Corect!</strong>${q.explanation}`;
   } else {
     buttons[idx].classList.add('incorrect');
     buttons[q.correct].classList.add('correct');
     feedback.className = 'feedback incorrect-fb show';
-    feedback.innerHTML = `<strong>Not quite.</strong>${q.explanation}`;
+    feedback.innerHTML = `<strong>Nu chiar.</strong>${q.explanation}`;
   }
   nextBtn.classList.add('show');
-  nextBtn.textContent = current === questions.length - 1 ? 'See Results →' : 'Next →';
+  nextBtn.textContent = current === questions.length - 1 ? 'Vezi Rezultatele →' : 'Urmator →';
 }
 
 nextBtn.addEventListener('click', () => {
@@ -206,9 +206,9 @@ function showResults() {
   resultCard.classList.add('show');
   scoreText.textContent = `${score} / ${questions.length}`;
   let msg;
-  if (score === questions.length) { msg = "Perfect score!"; }
-  else if (score >= questions.length * 0.6) { msg = "Solid — review what you missed."; }
-  else { msg = "Worth revisiting this concept before moving on."; }
+  if (score === questions.length) { msg = "Scor perfect!"; }
+  else if (score >= questions.length * 0.6) { msg = "Solid — revizuieste ce ai gresit."; }
+  else { msg = "Merita sa revizitezi acest concept inainte sa continui."; }
   scoreSub.textContent = msg;
 }
 
